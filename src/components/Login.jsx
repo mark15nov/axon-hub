@@ -7,25 +7,17 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const [mode, setMode] = useState('login') // login | register
-
   async function handleSubmit(e) {
     e.preventDefault()
     setError('')
     setLoading(true)
 
-    const result = mode === 'login'
-      ? await signIn(email, password)
-      : await signUp(email, password)
+    const result = await signIn(email, password)
 
     setLoading(false)
 
     if (result.error) {
       setError(result.error.message)
-    } else if (mode === 'register') {
-      setError('')
-      setMode('login')
-      alert('Cuenta creada. Ya puedes iniciar sesión.')
     }
   }
 
@@ -82,18 +74,9 @@ export default function Login() {
             disabled={loading}
             style={{ width: '100%', justifyContent: 'center', padding: '12px', fontSize: 14 }}
           >
-            {loading ? 'Cargando...' : mode === 'login' ? 'Entrar' : 'Crear cuenta'}
+            {loading ? 'Cargando...' : 'Entrar'}
           </button>
         </form>
-
-        <div style={{ textAlign: 'center', marginTop: 16 }}>
-          <button
-            onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError('') }}
-            style={{ background: 'none', border: 'none', color: 'var(--axon)', cursor: 'pointer', fontSize: 12, fontWeight: 600 }}
-          >
-            {mode === 'login' ? 'Crear cuenta nueva' : 'Ya tengo cuenta'}
-          </button>
-        </div>
 
         <p style={{ textAlign: 'center', fontSize: 10, color: 'var(--fg-4)', marginTop: 32 }}>
           Tu empresa ya tiene los datos. Solo le falta el cerebro.
